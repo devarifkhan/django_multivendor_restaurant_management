@@ -1,12 +1,9 @@
-from unicodedata import category
-from urllib import response
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.db import IntegrityError
 
 from menu.forms import CategoryForm, FoodItemForm
 from orders.models import Order, OrderedFood
-import vendor
 from .forms import VendorForm, OpeningHourForm
 from accounts.forms import UserProfileForm
 
