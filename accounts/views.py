@@ -139,7 +139,7 @@ def activate(request, uidb64, token):
     else:
         messages.error(request, 'Invalid activation link')
         return redirect('myAccount')
-        
+
 
 def login(request):
     if request.user.is_authenticated:
@@ -159,6 +159,7 @@ def login(request):
             messages.error(request, 'Invalid login credentials')
             return redirect('login')
     return render(request, 'accounts/login.html')
+
 
 def logout(request):
     auth.logout(request)
@@ -199,7 +200,6 @@ def vendorDashboard(request):
     current_month_revenue = 0
     for i in current_month_orders:
         current_month_revenue += i.get_total_by_vendor()['grand_total']
-    
 
     # total revenue
     total_revenue = 0
