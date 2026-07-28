@@ -168,7 +168,7 @@ def place_order(request):
                 else:
                     sslcz_url = 'https://securepay.sslcommerz.com/gwprocess/v4/api.php'
 
-                response = requests.post(sslcz_url, data=sslcz_data)
+                response = requests.post(sslcz_url, data=sslcz_data, timeout=30)
                 response_data = response.json()
 
                 if response_data.get('status') == 'SUCCESS':
@@ -467,7 +467,7 @@ def _validate_sslcommerz(val_id):
         'store_passwd': settings.SSLCOMMERZ_STORE_PASSWORD,
         'format': 'json',
     }
-    response = requests.get(validation_url, params=params)
+    response = requests.get(validation_url, params=params, timeout=30)
     result = response.json()
     return result.get('status') == 'VALID'
 
