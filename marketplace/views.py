@@ -138,7 +138,7 @@ def delete_cart(request, cart_id):
 
 
 def search(request):
-    if not 'address' in request.GET:
+    if 'address' not in request.GET:
         return redirect('marketplace')
     else:
         address = request.GET['address']
