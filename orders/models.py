@@ -7,6 +7,7 @@ from vendor.models import Vendor
 
 request_object = ''
 
+
 class Payment(models.Model):
     PAYMENT_METHOD = (
         ('Stripe', 'Stripe'),
@@ -70,8 +71,7 @@ class Order(models.Model):
         if self.total_data:
             total_data = json.loads(self.total_data)
             data = total_data.get(str(vendor.id))
-            
-            
+
             for key, val in data.items():
                 subtotal += float(key)
                 val = val.replace("'", '"')
@@ -86,7 +86,7 @@ class Order(models.Model):
         grand_total = float(subtotal) + float(tax)
         context = {
             'subtotal': subtotal,
-            'tax_dict': tax_dict, 
+            'tax_dict': tax_dict,
             'grand_total': grand_total,
         }
 
