@@ -12,7 +12,7 @@ from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 
 from django.contrib.gis.geos import GEOSGeometry
-from django.contrib.gis.measure import D # ``D`` is a shortcut for ``Distance``
+from django.contrib.gis.measure import D  # ``D`` is a shortcut for ``Distance``
 from django.contrib.gis.db.models.functions import Distance
 
 from datetime import date, datetime
@@ -35,7 +35,7 @@ def vendor_detail(request, vendor_slug):
     categories = Category.objects.filter(vendor=vendor).prefetch_related(
         Prefetch(
             'fooditems',
-            queryset = FoodItem.objects.filter(is_available=True)
+            queryset=FoodItem.objects.filter(is_available=True)
         )
     )
 
@@ -113,7 +113,7 @@ def decrease_cart(request, food_id):
         return JsonResponse({'status': 'login_required', 'message': 'Please login to continue'})
 
 
-@login_required(login_url = 'login')
+@login_required(login_url='login')
 def cart(request):
     cart_items = Cart.objects.filter(user=request.user).order_by('created_at')
     context = {
@@ -155,8 +155,8 @@ def search(request):
             pnt = GEOSGeometry('POINT(%s %s)' % (longitude, latitude))
 
             vendors = Vendor.objects.filter(Q(id__in=fetch_vendors_by_fooditems) | Q(vendor_name__icontains=keyword, is_approved=True, user__is_active=True),
-            user_profile__location__distance_lte=(pnt, D(km=radius))
-            ).annotate(distance=Distance("user_profile__location", pnt)).order_by("distance")
+                                            user_profile__location__distance_lte=(pnt, D(km=radius))
+                                            ).annotate(distance=Distance("user_profile__location", pnt)).order_by("distance")
 
             for v in vendors:
                 v.kms = round(v.distance.km, 1)
