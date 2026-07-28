@@ -533,5 +533,5 @@ def order_complete(request):
             'tax_data': tax_data,
         }
         return render(request, 'orders/order_complete.html', context)
-    except:
+    except Exception:
         return redirect('home')
