@@ -6,6 +6,8 @@ from django.contrib.gis.db import models as gismodels
 from django.contrib.gis.geos import Point
 
 # Create your models here.
+
+
 class UserManager(BaseUserManager):
     def create_user(self, first_name, last_name, username, email, password=None):
         if not email:
@@ -108,11 +110,8 @@ class UserProfile(models.Model):
     def __str__(self):
         return self.user.email
 
-
     def save(self, *args, **kwargs):
         if self.latitude and self.longitude:
             self.location = Point(float(self.longitude), float(self.latitude))
             return super(UserProfile, self).save(*args, **kwargs)
         return super(UserProfile, self).save(*args, **kwargs)
-
-
