@@ -88,7 +88,7 @@ def add_category(request):
             category_name = form.cleaned_data['category_name']
             category = form.save(commit=False)
             category.vendor = get_vendor(request)
-            
+
             category.save() # here the category id will be generated
             category.slug = slugify(category_name)+'-'+str(category.id) # chicken-15
             category.save()
@@ -165,7 +165,6 @@ def add_food(request):
     return render(request, 'vendor/add_food.html', context)
 
 
-
 @login_required(login_url='login')
 @user_passes_test(check_role_vendor)
 def edit_food(request, pk=None):
@@ -220,7 +219,7 @@ def add_opening_hours(request):
             from_hour = request.POST.get('from_hour')
             to_hour = request.POST.get('to_hour')
             is_closed = request.POST.get('is_closed')
-            
+
             try:
                 hour = OpeningHour.objects.create(vendor=get_vendor(request), day=day, from_hour=from_hour, to_hour=to_hour, is_closed=is_closed)
                 if hour:
