@@ -1,5 +1,6 @@
 from . import models
 
+
 def RequestObjectMiddleware(get_response):
     # One-time configuration and initialization.
 
