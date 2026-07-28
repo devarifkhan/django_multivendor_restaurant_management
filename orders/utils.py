@@ -29,7 +29,7 @@ def order_total_by_vendor(order, vendor_id):
     grand_total = float(subtotal) + float(tax)
     context = {
         'subtotal': subtotal,
-        'tax_dict': tax_dict, 
+        'tax_dict': tax_dict,
         'grand_total': grand_total,
     }
 
