@@ -1,11 +1,10 @@
-from django.db.models import Count, Avg, Q, F
+from django.db.models import Count, Avg, Q
 from django.db.models.functions import Coalesce
-from collections import Counter
 
-from menu.models import FoodItem, Category
-from orders.models import OrderedFood, Order
+from menu.models import FoodItem
+from orders.models import OrderedFood
 from vendor.models import Vendor
-from .models import Review, UserActivity
+from .models import Review
 
 
 class RecommendationEngine:
