@@ -67,4 +67,3 @@ def order_detail(request, order_number):
         return render(request, 'customers/order_detail.html', context)
     except Order.DoesNotExist:
         return redirect('customer')
-    
