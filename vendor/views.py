@@ -256,7 +256,7 @@ def order_detail(request, order_number):
             subtotal = vendor_totals.get('subtotal', 0)
             tax_data = vendor_totals.get('tax_dict', {})
             grand_total = vendor_totals.get('grand_total', 0)
-        except:
+        except Exception:
             subtotal = 0
             tax_data = {}
             grand_total = 0
