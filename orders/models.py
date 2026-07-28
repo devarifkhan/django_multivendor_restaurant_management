@@ -45,7 +45,10 @@ class Order(models.Model):
     city = models.CharField(max_length=50)
     pin_code = models.CharField(max_length=10)
     total = models.FloatField()
-    tax_data = models.JSONField(blank=True, help_text = "Data format: {'tax_type':{'tax_percentage':'tax_amount'}}", null=True)
+    tax_data = models.JSONField(
+    blank=True,
+    help_text = "Data format: {'tax_type':{'tax_percentage':'tax_amount'}}",
+     null=True)
     total_data = models.JSONField(blank=True, null=True)
     total_tax = models.FloatField()
     payment_method = models.CharField(max_length=25)
