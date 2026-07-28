@@ -90,7 +90,17 @@ class Command(BaseCommand):
         self.stdout.write(f'Adding {count} customers...')
 
         first_names = ['Alex', 'Chris', 'Taylor', 'Jordan', 'Morgan', 'Casey', 'Riley', 'Avery', 'Quinn', 'Blake']
-        last_names = ['Anderson', 'Thomas', 'Jackson', 'White', 'Harris', 'Martin', 'Garcia', 'Martinez', 'Robinson', 'Clark']
+        last_names = [
+    'Anderson',
+    'Thomas',
+    'Jackson',
+    'White',
+    'Harris',
+    'Martin',
+    'Garcia',
+    'Martinez',
+    'Robinson',
+     'Clark']
 
         created = 0
         for i in range(count):
