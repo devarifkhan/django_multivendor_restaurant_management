@@ -125,7 +125,8 @@ def place_order(request):
                     payment_method_types=['card'],
                     line_items=line_items,
                     mode='payment',
-                    success_url=f'{protocol}://{domain}/orders/stripe_success/?order_no={order.order_number}&session_id={{CHECKOUT_SESSION_ID}}',
+                    success_url=f'{protocol}://{domain}/orders/stripe_success/?order_no={
+    order.order_number}&session_id={{CHECKOUT_SESSION_ID}}',
                     cancel_url=f'{protocol}://{domain}/orders/stripe_cancel/?order_no={order.order_number}',
                     metadata={
                         'order_number': order.order_number,
