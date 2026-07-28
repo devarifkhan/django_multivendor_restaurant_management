@@ -55,7 +55,12 @@ def registerUser(request):
             username = form.cleaned_data['username']
             email = form.cleaned_data['email']
             password = form.cleaned_data['password']
-            user = User.objects.create_user(first_name=first_name, last_name=last_name, username=username, email=email, password=password)
+            user = User.objects.create_user(
+    first_name=first_name,
+    last_name=last_name,
+    username=username,
+    email=email,
+     password=password)
             user.role = User.CUSTOMER
             user.save()
 
@@ -90,7 +95,12 @@ def registerVendor(request):
             username = form.cleaned_data['username']
             email = form.cleaned_data['email']
             password = form.cleaned_data['password']
-            user = User.objects.create_user(first_name=first_name, last_name=last_name, username=username, email=email, password=password)
+            user = User.objects.create_user(
+    first_name=first_name,
+    last_name=last_name,
+    username=username,
+    email=email,
+     password=password)
             user.role = User.VENDOR
             user.save()
             vendor = v_form.save(commit=False)
