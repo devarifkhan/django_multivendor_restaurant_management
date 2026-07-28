@@ -30,6 +30,11 @@ DEBUG = config('DEBUG', cast=bool)
 
 ALLOWED_HOSTS = ['*']
 
+# Opt-in via env var: only enable once the deployment's TLS termination is confirmed
+# (e.g. set SECURE_PROXY_SSL_HEADER too if running behind a reverse proxy), otherwise
+# this can cause redirect loops.
+SECURE_SSL_REDIRECT = config('SECURE_SSL_REDIRECT', default=False, cast=bool)
+
 CSRF_TRUSTED_ORIGINS = [
     'https://dishonline.koyeb.app',
     'https://*.koyeb.app',
