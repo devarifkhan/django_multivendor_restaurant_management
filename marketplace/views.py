@@ -40,11 +40,11 @@ def vendor_detail(request, vendor_slug):
     )
 
     opening_hours = OpeningHour.objects.filter(vendor=vendor).order_by('day', 'from_hour')
-    
+
     # Check current day's opening hours.
     today_date = date.today()
     today = today_date.isoweekday()
-    
+
     current_opening_hours = OpeningHour.objects.filter(vendor=vendor, day=today)
     if request.user.is_authenticated:
         cart_items = Cart.objects.filter(user=request.user)
@@ -80,7 +80,7 @@ def add_to_cart(request, food_id):
                 return JsonResponse({'status': 'Failed', 'message': 'This food does not exist!'})
         else:
             return JsonResponse({'status': 'Failed', 'message': 'Invalid request!'})
-        
+
     else:
         return JsonResponse({'status': 'login_required', 'message': 'Please login to continue'})
 
@@ -108,7 +108,7 @@ def decrease_cart(request, food_id):
                 return JsonResponse({'status': 'Failed', 'message': 'This food does not exist!'})
         else:
             return JsonResponse({'status': 'Failed', 'message': 'Invalid request!'})
-        
+
     else:
         return JsonResponse({'status': 'login_required', 'message': 'Please login to continue'})
 
@@ -149,7 +149,7 @@ def search(request):
 
         # get vendor ids that has the food item the user is looking for
         fetch_vendors_by_fooditems = FoodItem.objects.filter(food_title__icontains=keyword, is_available=True).values_list('vendor', flat=True)
-        
+
         vendors = Vendor.objects.filter(Q(id__in=fetch_vendors_by_fooditems) | Q(vendor_name__icontains=keyword, is_approved=True, user__is_active=True))
         if latitude and longitude and radius:
             pnt = GEOSGeometry('POINT(%s %s)' % (longitude, latitude))
@@ -167,7 +167,6 @@ def search(request):
             'source_location': address,
         }
 
-
         return render(request, 'marketplace/listings.html', context)
 
 
@@ -177,7 +176,7 @@ def checkout(request):
     cart_count = cart_items.count()
     if cart_count <= 0:
         return redirect('marketplace')
-    
+
     user_profile = UserProfile.objects.get(user=request.user)
     default_values = {
         'first_name': request.user.first_name,
