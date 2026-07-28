@@ -1,4 +1,3 @@
-from .engine import RecommendationEngine
 
 
 def get_recommendations(request):
