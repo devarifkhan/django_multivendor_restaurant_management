@@ -1,3 +1,4 @@
+from django.db import models
 from django.db.models import Count, Avg, Q, F
 from django.db.models.functions import Coalesce
 from collections import Counter
@@ -296,4 +297,3 @@ class RecommendationEngine:
 
 
 # Need to import models for the Max aggregation
-from django.db import models
