@@ -22,7 +22,7 @@ class Vendor(models.Model):
         # Check current day's opening hours.
         today_date = date.today()
         today = today_date.isoweekday()
-        
+
         current_opening_hours = OpeningHour.objects.filter(vendor=self, day=today)
         now = datetime.now()
         current_time = now.strftime("%H:%M:%S")
@@ -72,6 +72,8 @@ DAYS = [
 ]
 
 HOUR_OF_DAY_24 = [(time(h, m).strftime('%I:%M %p'), time(h, m).strftime('%I:%M %p')) for h in range(0, 24) for m in (0, 30)]
+
+
 class OpeningHour(models.Model):
     vendor = models.ForeignKey(Vendor, on_delete=models.CASCADE)
     day = models.IntegerField(choices=DAYS)
