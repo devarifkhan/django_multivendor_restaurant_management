@@ -43,7 +43,7 @@ def vprofile(request):
             print(profile_form.errors)
             print(vendor_form.errors)
     else:
-        profile_form = UserProfileForm(instance = profile)
+        profile_form = UserProfileForm(instance=profile)
         vendor_form = VendorForm(instance=vendor)
 
     context = {
@@ -89,8 +89,8 @@ def add_category(request):
             category = form.save(commit=False)
             category.vendor = get_vendor(request)
             
-            category.save() # here the category id will be generated
-            category.slug = slugify(category_name)+'-'+str(category.id) # chicken-15
+            category.save()  # here the category id will be generated
+            category.slug = slugify(category_name)+'-'+str(category.id)  # chicken-15
             category.save()
             messages.success(request, 'Category added successfully!')
             return redirect('menu_builder')
