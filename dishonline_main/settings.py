@@ -30,6 +30,12 @@ DEBUG = config('DEBUG', cast=bool)
 
 ALLOWED_HOSTS = ['*']
 
+# Opt-in via env var: only enable once HTTPS is confirmed working end-to-end,
+# since a bad HSTS value is cached by browsers for the full duration.
+SECURE_HSTS_SECONDS = config('SECURE_HSTS_SECONDS', default=0, cast=int)
+SECURE_HSTS_INCLUDE_SUBDOMAINS = config('SECURE_HSTS_INCLUDE_SUBDOMAINS', default=False, cast=bool)
+SECURE_HSTS_PRELOAD = config('SECURE_HSTS_PRELOAD', default=False, cast=bool)
+
 CSRF_TRUSTED_ORIGINS = [
     'https://dishonline.koyeb.app',
     'https://*.koyeb.app',
