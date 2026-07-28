@@ -12,7 +12,6 @@ import random
 from decimal import Decimal
 from datetime import datetime, timedelta
 from django.core.management.base import BaseCommand
-from django.contrib.gis.geos import Point
 from django.utils.text import slugify
 from django.core.files import File
 from django.conf import settings
