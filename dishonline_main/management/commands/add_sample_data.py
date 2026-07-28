@@ -230,7 +230,7 @@ class Command(BaseCommand):
             category = random.choice(categories)
             food_name = f"{random.choice(food_adjectives)} {category.category_name} {random.choice(food_bases)}"
 
-            food_item = FoodItem.objects.create(
+            FoodItem.objects.create(
                 vendor=vendor,
                 category=category,
                 food_title=food_name,
