@@ -10,21 +10,16 @@ Usage:
     python manage.py add_sample_data --all
 """
 
-import os
 import random
 from decimal import Decimal
-from datetime import datetime, timedelta
 from django.core.management.base import BaseCommand
-from django.contrib.gis.geos import Point
 from django.utils.text import slugify
-from django.core.files import File
-from django.conf import settings
 
 from accounts.models import User, UserProfile
 from vendor.models import Vendor, OpeningHour
 from menu.models import Category, FoodItem
 from orders.models import Order, Payment, OrderedFood
-from recommendations.models import Review, UserActivity
+from recommendations.models import Review
 
 
 class Command(BaseCommand):
