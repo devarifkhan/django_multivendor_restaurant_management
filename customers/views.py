@@ -27,7 +27,7 @@ def cprofile(request):
 
     context = {
         'profile_form': profile_form,
-        'user_form' : user_form,
+        'user_form': user_form,
         'profile': profile,
     }
     return render(request, 'customers/cprofile.html', context)
