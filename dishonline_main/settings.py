@@ -30,6 +30,8 @@ DEBUG = config('DEBUG', cast=bool)
 
 ALLOWED_HOSTS = ['*']
 
+X_FRAME_OPTIONS = 'DENY'
+
 CSRF_TRUSTED_ORIGINS = [
     'https://dishonline.koyeb.app',
     'https://*.koyeb.app',
