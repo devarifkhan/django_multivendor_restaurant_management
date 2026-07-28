@@ -139,7 +139,8 @@ class Command(BaseCommand):
             user.save()
             self.vendor_users.append(user)
 
-        self.stdout.write(self.style.SUCCESS(f'✅ Created {len(self.customers)} customers and {len(self.vendor_users)} vendor users'))
+        self.stdout.write(self.style.SUCCESS(
+            f'✅ Created {len(self.customers)} customers and {len(self.vendor_users)} vendor users'))
 
     def seed_vendors(self):
         """Create vendor restaurants"""
@@ -213,8 +214,18 @@ class Command(BaseCommand):
             user = self.vendor_users[i]
 
             # Update user profile with images (created automatically by signal)
-            profile_pic_path = os.path.join(settings.BASE_DIR, 'dishonline_main', 'static', 'extra-images', data['profile_pic'])
-            cover_photo_path = os.path.join(settings.BASE_DIR, 'dishonline_main', 'static', 'extra-images', data['cover_photo'])
+            profile_pic_path = os.path.join(
+    settings.BASE_DIR,
+    'dishonline_main',
+    'static',
+    'extra-images',
+     data['profile_pic'])
+            cover_photo_path = os.path.join(
+    settings.BASE_DIR,
+    'dishonline_main',
+    'static',
+    'extra-images',
+     data['cover_photo'])
 
             user_profile = UserProfile.objects.get(user=user)
             user_profile.address = data['address']
@@ -236,7 +247,12 @@ class Command(BaseCommand):
                     user_profile.cover_photo.save(data['cover_photo'], File(f), save=True)
 
             # Create vendor license dummy file
-            license_path = os.path.join(settings.BASE_DIR, 'dishonline_main', 'static', 'extra-images', 'listing-logo18.png')
+            license_path = os.path.join(
+    settings.BASE_DIR,
+    'dishonline_main',
+    'static',
+    'extra-images',
+     'listing-logo18.png')
 
             vendor = Vendor.objects.create(
                 user=user,
@@ -370,7 +386,12 @@ class Command(BaseCommand):
                         )
 
                         # Add image
-                        image_path = os.path.join(settings.BASE_DIR, 'dishonline_main', 'static', 'extra-images', item_data['image'])
+                        image_path = os.path.join(
+    settings.BASE_DIR,
+    'dishonline_main',
+    'static',
+    'extra-images',
+     item_data['image'])
                         if os.path.exists(image_path):
                             with open(image_path, 'rb') as f:
                                 food_item.image.save(item_data['image'], File(f), save=True)
