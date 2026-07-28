@@ -1,4 +1,3 @@
-from urllib.parse import uses_relative
 from accounts.models import UserProfile
 from vendor.models import Vendor
 from django.conf import settings
