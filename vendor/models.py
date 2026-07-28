@@ -1,4 +1,3 @@
-from enum import unique
 from django.db import models
 from accounts.models import User, UserProfile
 from accounts.utils import send_notification
