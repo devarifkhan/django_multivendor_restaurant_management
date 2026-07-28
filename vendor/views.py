@@ -222,13 +222,27 @@ def add_opening_hours(request):
             is_closed = request.POST.get('is_closed')
             
             try:
-                hour = OpeningHour.objects.create(vendor=get_vendor(request), day=day, from_hour=from_hour, to_hour=to_hour, is_closed=is_closed)
+                hour = OpeningHour.objects.create(
+    vendor=get_vendor(request),
+    day=day,
+    from_hour=from_hour,
+    to_hour=to_hour,
+     is_closed=is_closed)
                 if hour:
                     day = OpeningHour.objects.get(id=hour.id)
                     if day.is_closed:
-                        response = {'status': 'success', 'id': hour.id, 'day': day.get_day_display(), 'is_closed': 'Closed'}
+                        response = {
+    'status': 'success',
+    'id': hour.id,
+    'day': day.get_day_display(),
+     'is_closed': 'Closed'}
                     else:
-                        response = {'status': 'success', 'id': hour.id, 'day': day.get_day_display(), 'from_hour': hour.from_hour, 'to_hour': hour.to_hour}
+                        response = {
+    'status': 'success',
+    'id': hour.id,
+    'day': day.get_day_display(),
+    'from_hour': hour.from_hour,
+     'to_hour': hour.to_hour}
                 return JsonResponse(response)
             except IntegrityError as e:
                 response = {'status': 'failed', 'message': from_hour+'-'+to_hour+' already exists for this day!'}
