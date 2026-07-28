@@ -12,7 +12,7 @@ def post_save_create_profile_receiver(sender, instance, created, **kwargs):
         try:
             profile = UserProfile.objects.get(user=instance)
             profile.save()
-        except:
+        except Exception:
             # Create the userprofile if not exist
             UserProfile.objects.create(user=instance)
 
